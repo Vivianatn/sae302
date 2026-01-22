@@ -4,7 +4,7 @@ declare(strict_types=1);
 $DB_HOST = 'localhost';
 $DB_NAME = 'sae302';
 $DB_USER = 'sae302user';
-$DB_PASS = '123456'; // <- garde-le en local, pas sur GitHub
+$DB_PASS = 'Sasaben45@!!'; // <- garde-le en local, pas sur GitHub
 $DB_CHARSET = 'utf8mb4';
 
 $dsn = "mysql:host={$DB_HOST};dbname={$DB_NAME};charset={$DB_CHARSET}";
