@@ -1,0 +1,222 @@
+.side-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: $sidebar-w;
+  height: 100vh;
+  background: $bg;
+  z-index: 10;
+
+  .sidebar {
+    position: relative;
+    width: 100%;
+    height: 100%;
+
+    /* séparateur vertical */
+    &::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: -2px;
+      width: 2px;
+      height: 100%;
+      background: $divider;
+      opacity: 0.85;
+    }
+
+    .side-nav {
+      width: 100%;
+      height: 100%;
+
+      .nav-toto {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        position: relative;
+
+        /* LOGO (image centrée, comme figma: 136x96, top ~19) */
+        .nav-logo {
+          position: absolute;
+          top: 16px;
+          left: 0;
+          width: 100%;
+          height: $logo-h;
+
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          .nav-link-logo {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: $logo-w;
+            height: $logo-h;
+            text-decoration: none;
+
+            img {
+              width: 100%;
+              height: 100%;
+              object-fit: contain;
+              display: block;
+            }
+          }
+        }
+
+        /* SEARCH */
+        .nav-search {
+          position: absolute;
+          left: 10px;
+          top: 130px;
+          width: calc(100% - 20px);
+          height: $nav-h;
+          padding: 0 12px;
+
+          background: $bg;
+          border-radius: $radius-pill;
+
+          display: inline-flex;
+          align-items: center;
+          gap: 10px;
+
+          .nav-icon {
+            width: $icon;
+            height: $icon;
+            display: block;
+            flex: 0 0 auto;
+          }
+
+          .nav-label {
+            display: none; // ton label est vide
+          }
+
+          .nav-input {
+            width: 100%;
+            height: 100%;
+            border: none;
+            outline: none;
+            background: transparent;
+
+            color: $grey;
+            font-family: $font;
+            font-size: $nav-font;
+            font-weight: 500;
+
+            &::placeholder {
+              color: $grey;
+              opacity: 1;
+            }
+          }
+        }
+
+        /* ITEMS */
+        .nav-item {
+          position: absolute;
+          left: 10px;
+          width: calc(100% - 20px);
+          height: $nav-h;
+          background: $bg;
+          border-radius: $radius-pill;
+
+          &:hover {
+            background: $hover;
+          }
+
+          .nav-link {
+            width: 100%;
+            height: 100%;
+            padding: 0 12px;
+
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+
+            text-decoration: none;
+            color: $grey;
+            font-family: $font;
+            font-size: $nav-font;
+            font-weight: 500;
+
+            img {
+              width: $icon;
+              height: $icon;
+              display: block;
+              flex: 0 0 auto;
+            }
+          }
+
+          /* positions (li order: 1=logo, 2=search, 3..6=items) */
+          &:nth-of-type(3) { top: 190px; } // Chat
+          &:nth-of-type(4) { top: 250px; } // Crée
+          &:nth-of-type(5) { top: 310px; } // Notification
+          &:nth-of-type(6) { top: 370px; } // Profil
+        }
+      }
+    }
+  }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1024px) {
+  .side-header {
+    width: $sidebar-w-tablet;
+  }
+}
+
+@media (max-width: 700px) {
+  .side-header {
+    width: $sidebar-w-mobile;
+
+    .sidebar {
+      .side-nav {
+        .nav-toto {
+          .nav-logo {
+            height: 64px;
+
+            .nav-link-logo {
+              width: 56px;
+              height: 56px;
+
+              img {
+                width: 100%;
+                height: 100%;
+              }
+            }
+          }
+
+          .nav-search {
+            top: 92px;
+            padding: 0;
+            justify-content: center;
+
+            .nav-input {
+              display: none; // cache le champ en mobile
+            }
+          }
+
+          .nav-item {
+            .nav-link {
+              padding: 0;
+              justify-content: center;
+              gap: 0;
+
+              /* cache le texte */
+              font-size: 0;
+
+              img {
+                width: 24px;
+                height: 24px;
+              }
+            }
+
+            /* remonte un peu les items */
+            &:nth-of-type(3) { top: 150px; }
+            &:nth-of-type(4) { top: 204px; }
+            &:nth-of-type(5) { top: 258px; }
+            &:nth-of-type(6) { top: 312px; }
+          }
+        }
+      }
+    }
+  }
+}

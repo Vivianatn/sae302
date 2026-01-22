@@ -1,0 +1,136 @@
+body {
+  margin: 0;
+  background: $bg;
+  font-family: $font;
+}
+
+.srcol {
+  /* IMPORTANT : évite que les cartes dépassent */
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow-x: hidden;
+
+  .content-post {
+    /* carte toujours dans l’écran */
+    box-sizing: border-box;
+    max-width: 100%;
+    width: 100%;
+    overflow: hidden; // si un enfant déborde, il est coupé
+  }
+
+  .content-post {
+    .post-image {
+      /* image ne dépasse jamais */
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 100%;
+      height: auto; // si tu préfères garder une hauteur fixe, enlève ça
+      display: block;
+    }
+  }
+}
+
+
+.srcol {
+  margin-left: $sidebar-w;
+  min-height: 100vh;
+  padding: 24px;
+
+  .content-post {
+    width: min(1012px, 100%);
+    background: $card;
+    border-radius: $radius-card;
+
+    padding: 18px 18px 16px 18px;
+    margin-bottom: 26px;
+
+    .post-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+
+      img {
+        width: 52px;
+        height: 52px;
+        display: block;
+      }
+
+      .post-username {
+        color: white;
+        font-size: 18px;
+        font-weight: 500;
+      }
+    }
+
+    .post-image {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+      border-radius: $radius-soft;
+      display: block;
+      margin-top: 16px;
+      background: $light;
+    }
+
+    .point {
+      display: flex;
+      gap: 12px;
+      margin-top: 14px;
+
+      .pointinfo1,
+      .pointinfo2,
+      .pointinfo3 {
+        width: 26px;
+        height: 26px;
+        border-radius: $radius-round;
+      }
+
+      .pointinfo1 { background: $red; }
+      .pointinfo2 { background: $purple; }
+      .pointinfo3 { background: $blue; }
+    }
+  }
+}
+
+/* tablette */
+@media (max-width: 1024px) {
+  .srcol {
+    margin-left: $sidebar-w-tablet;
+    padding: 18px;
+  }
+
+  .srcol .content-post .post-image {
+    height: 320px;
+  }
+}
+
+/* mobile */
+@media (max-width: 700px) {
+  .srcol {
+    margin-left: $sidebar-w-mobile;
+    padding: 14px;
+  }
+
+  .srcol .content-post {
+    padding: 14px;
+
+    .post-info img {
+      width: 44px;
+      height: 44px;
+    }
+
+    .post-image {
+      height: 240px;
+    }
+
+    .point {
+      .pointinfo1,
+      .pointinfo2,
+      .pointinfo3 {
+        width: 22px;
+        height: 22px;
+      }
+    }
+  }
+}
+

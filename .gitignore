@@ -1,0 +1,16 @@
+# Dépendances / caches
+node_modules/
+vendor/
+.cache/
+.DS_Store
+
+# Fichiers générés
+css/*.map
+
+# Uploads utilisateurs
+uploads/*
+!uploads/.gitkeep
+
+# Secrets / config locale
+.env
+.env.local

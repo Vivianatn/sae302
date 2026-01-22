@@ -1,0 +1,333 @@
+/* =========================
+   PROFIL
+========================= */
+
+/* label pseudo en blanc */
+.profile-label { color: white !important; }
+
+/* ---------- Form pseudo ---------- */
+.profile-form {
+  margin-top: 12px;
+  display: grid;
+  gap: 8px;
+}
+
+.profile-form__row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.profile-input {
+  flex: 1;
+  min-width: 180px;
+
+  background: $bg;
+  border: 1px solid rgba($divider, 0.35);
+  border-radius: 10px;
+
+  padding: 10px 14px;
+  color: white;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  &::placeholder { color: rgba(white, 0.55); }
+
+  &:focus {
+    outline: none;
+    border-color: rgba(white, 0.55);
+  }
+}
+
+.profile-btn {
+  background: $hover;
+  border: 1px solid rgba($divider, 0.2);
+  border-radius: 10px;
+  padding: 10px 14px;
+
+  color: white;
+  cursor: pointer;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  transition: 0.15s;
+
+  &:hover { filter: brightness(1.08); }
+}
+
+/* ---------- Picker avatar ---------- */
+.avatar-picker {
+  margin-top: 14px;
+  display: grid;
+  gap: 10px;
+
+  &__title {
+    color: white;
+    font-weight: 500;
+    margin: 0;
+    font-size: 14px;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(5, 52px);
+    gap: 10px;
+
+    @media (max-width: 700px) {
+      grid-template-columns: repeat(5, 44px);
+    }
+  }
+}
+
+.avatar-choice {
+  cursor: pointer;
+
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  overflow: hidden;
+
+  display: grid;
+  place-items: center;
+
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  transition: 0.15s;
+  position: relative;
+
+  input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border: 0;
+    border-radius: 0;
+  }
+
+  /* ✅ sélection = 1 seul cercle (juste une bordure plus épaisse) */
+  &:has(input:checked) {
+    border-color: white;
+    border-width: 3px;
+    transform: scale(1.03);
+    box-shadow: none; // ✅ important
+  }
+}
+
+
+/* ---------- Page profil ---------- */
+.profile-page {
+  .profile-card {
+    width: min(1021px, 100%);
+    background: $card;
+    border-radius: $radius-soft;
+    padding: 22px;
+
+    display: grid;
+    grid-template-columns: 174px 1fr;
+    gap: 22px;
+    align-items: start;
+
+    /* ✅ GRAND AVATAR */
+    &__avatar {
+      width: 174px;
+      height: 174px;
+      border-radius: 50%;
+      overflow: hidden;
+
+      background: rgba(white, 0.06);
+      border: 2px solid rgba($divider, 0.25);
+
+      display: grid;
+      place-items: center;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      /* ✅ rouge si avatar pas enregistré */
+      &.is-pending {
+        border-color: $red; /* sinon remplace par #D66853 */
+      }
+    }
+
+    &__info {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    &__name {
+      margin: 0;
+      color: white;
+      font-size: 30px;
+      font-weight: 600;
+      line-height: 1.1;
+    }
+
+    &__desc {
+      margin: 0;
+      color: rgba(white, 0.85);
+      font-size: 16px;
+      font-weight: 500;
+      max-width: 680px;
+    }
+
+    &__stats {
+      display: flex;
+      gap: 14px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+
+      .stat {
+        background: rgba($bg, 0.45);
+        border: 1px solid rgba($divider, 0.25);
+        border-radius: $radius-pill;
+        padding: 10px 12px;
+        min-width: 120px;
+
+        &__number {
+          display: block;
+          color: white;
+          font-size: 18px;
+          font-weight: 700;
+          line-height: 1;
+        }
+
+        &__label {
+          display: block;
+          margin-top: 4px;
+          color: rgba(white, 0.65);
+          font-size: 13px;
+          font-weight: 600;
+        }
+      }
+    }
+  }
+
+  .profile-title {
+    width: min(1021px, 100%);
+    margin: 18px 0 10px 0;
+    color: white;
+    font-size: 26px;
+    font-weight: 600;
+  }
+
+  .profile-empty {
+    width: min(1019px, 100%);
+    min-height: 280px;
+    background: rgba($card, 0.85);
+    border: 1px solid rgba($divider, 0.25);
+    border-radius: $radius-soft;
+
+    display: grid;
+    place-items: center;
+
+    color: rgba(white, 0.75);
+    font-size: 16px;
+    font-weight: 500;
+    text-align: center;
+    padding: 18px;
+  }
+
+  .profile-posts {
+    width: min(1019px, 100%);
+    display: grid;
+    gap: 18px;
+  }
+}
+
+/* Avatar dans les posts */
+.post-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex: 0 0 auto;
+  border: 1px solid rgba($divider, 0.25);
+}
+
+/* Post */
+.content-post {
+  background: $card;
+  border-radius: $radius-soft;
+  padding: 16px;
+  overflow: hidden;
+
+  .post-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    min-width: 0;
+  }
+
+  .post-username {
+    color: white;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .post-time {
+    margin-left: auto;
+    color: rgba(white, 0.6);
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .post-text {
+    margin: 0 0 12px 0;
+    color: rgba(white, 0.85);
+    font-size: 14px;
+    line-height: 1.4;
+    word-break: break-word;
+  }
+
+  .post-media {
+    width: 100%;
+    max-height: 520px;
+    border-radius: 14px;
+    object-fit: cover;
+    display: block;
+  }
+
+  video.post-media {
+    object-fit: contain;
+    background: rgba(0, 0, 0, 0.35);
+  }
+}
+
+/* responsive */
+@media (max-width: 700px) {
+  .profile-page {
+    .profile-card {
+      grid-template-columns: 1fr;
+      justify-items: start;
+
+      &__avatar { width: 120px; height: 120px; }
+      &__name { font-size: 22px; }
+    }
+
+    .profile-title { font-size: 20px; }
+  }
+
+  .avatar-picker__grid { grid-template-columns: repeat(5, 44px); }
+
+  .avatar-choice {
+    width: 44px;
+    height: 44px;
+  }
+}
