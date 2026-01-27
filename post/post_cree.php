@@ -1,3 +1,4 @@
+<?php require dirname(__DIR__) . '/prevention.php'; ?>
 <?php
 declare(strict_types=1);
 
@@ -48,7 +49,7 @@ if (mb_strlen($contenu) > 2000) back_to_create($return, 'Contenu trop long');
 
 $filename = null;
 
-/* ===== upload optionnel ===== */
+/* ===== upload optionnel (dans /pub) ===== */
 if (isset($_FILES['media']) && $_FILES['media']['error'] !== UPLOAD_ERR_NO_FILE) {
 
   if ($_FILES['media']['error'] !== UPLOAD_ERR_OK) back_to_create($return, 'Erreur upload');
@@ -61,10 +62,11 @@ if (isset($_FILES['media']) && $_FILES['media']['error'] !== UPLOAD_ERR_NO_FILE)
   $root = realpath(__DIR__ . '/..');
   if ($root === false) back_to_create($return, 'Root introuvable');
 
-  $uploadDir = $root . '/uploads';
+  // ✅ dossier pub
+  $uploadDir = $root . '/pub';
   if (!is_dir($uploadDir)) {
     if (!mkdir($uploadDir, 0777, true) && !is_dir($uploadDir)) {
-      back_to_create($return, 'Uploads non créable');
+      back_to_create($return, 'pub non créable');
     }
   }
 
@@ -92,7 +94,7 @@ if (isset($_FILES['media']) && $_FILES['media']['error'] !== UPLOAD_ERR_NO_FILE)
     back_to_create($return, 'move_uploaded_file a échoué');
   }
 
-  $filename = $newName;
+  $filename = $newName; // ✅ on stocke juste le nom dans la BDD
 }
 
 /* ===== insert ===== */

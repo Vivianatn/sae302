@@ -1,106 +1,418 @@
+/* ===========================
+   CHAT (page + inbox iPhone)
+   Garde le style global du site
+   =========================== */
+
 .chat-page {
-  .chat {
-    width: min(1012px, 100%);
+  /* layout iPhone messages : liste à gauche / conversation à droite */
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 18px;
+  align-items: start;
+
+  /* ------- COLONNE GAUCHE : inbox ------- */
+  .inbox {
+    width: 100%;
     background: $card;
     border-radius: $radius-card;
+    border: 1px solid rgba($divider, 0.18);
     overflow: hidden;
+  }
 
-    &__header {
-      padding: 16px 18px;
-      border-bottom: 1px solid rgba($divider, 0.25);
-    }
+  .inbox__top {
+    padding: 14px 14px 10px 14px;
+    border-bottom: 1px solid rgba($divider, 0.22);
 
-    &__title {
+    .inbox__title {
       margin: 0;
       color: white;
-      font-size: 20px;
-      font-weight: 600;
+      font-size: 18px;
+      font-weight: 700;
     }
 
-    &__hint {
+    .inbox__subtitle {
       margin: 6px 0 0 0;
-      color: rgba(white, 0.65);
+      color: rgba(white, 0.6);
       font-size: 13px;
     }
+  }
 
-    &__messages {
-      height: min(520px, 55vh);
-      overflow-y: auto;
-      padding: 14px 18px;
-      background: rgba($bg, 0.25);
-    }
+  .inbox__search {
+    padding: 10px 14px 14px 14px;
+    border-bottom: 1px solid rgba($divider, 0.18);
 
-    &__composer {
-      display: flex;
-      gap: 10px;
-      padding: 12px 18px;
-      border-top: 1px solid rgba($divider, 0.25);
-    }
-
-    &__input {
-      height: 44px;
+    input {
+      width: 100%;
+      height: 42px;
       padding: 0 12px;
       border-radius: $radius-pill;
       border: 1px solid rgba($divider, 0.25);
       background: $bg;
       color: white;
+
+      &::placeholder {
+        color: rgba(white, 0.45);
+      }
+
+      &:focus {
+        outline: none;
+        border-color: rgba(white, 0.25);
+        box-shadow: 0 0 0 3px rgba(white, 0.05);
+      }
+    }
+  }
+
+  .threads {
+    padding: 10px;
+    display: grid;
+    gap: 8px;
+  }
+
+  /* un thread = une bulle de conversation (style iPhone) */
+  .thread {
+    width: 100%;
+    display: flex;
+    gap: 12px;
+    padding: 12px;
+    border: 0;
+    background: transparent;
+    color: white;
+    cursor: pointer;
+    text-align: left;
+    border-radius: 16px;
+
+    transition: background 0.15s ease, outline 0.15s ease, transform 0.08s ease;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    &:active {
+      transform: scale(0.99);
+    }
+
+    &.active {
+      background: rgba(255, 255, 255, 0.08);
+      outline: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    &__avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.06);
+      flex: 0 0 auto;
+
+      /* si tu mets une image d’avatar */
+      img {
+        width: 46px;
+        height: 46px;
+        border-radius: 999px;
+        display: block;
+        object-fit: cover;
+      }
+
+      /* sinon emoji / lettre */
+      .emoji {
+        font-size: 20px;
+      }
+    }
+
+    &__text {
       min-width: 0;
       flex: 1;
-
-      &::placeholder { color: rgba(white, 0.45); }
     }
 
-    &__send {
-      height: 44px;
-      padding: 0 14px;
-      border: 0;
-      border-radius: $radius-pill;
-      background: $hover;
+    &__top {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: baseline;
+    }
+
+    &__name {
+      font-weight: 800;
+      font-size: 14px;
       color: white;
-      font-weight: 600;
-      cursor: pointer;
     }
 
-    &__feedback {
-      padding: 10px 18px;
-      font-size: 13px;
+    &__time {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.55);
+      flex: 0 0 auto;
+    }
 
-      &.ok { color: #b8ffcc; }
-      &.err { color: #ffb8b8; }
-      &.info { color: rgba(white, 0.75); }
+    &__preview {
+      margin-top: 4px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.65);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.25;
     }
   }
 
-  #affiche {
-    .line {
+  /* ------- COLONNE DROITE : panneau conversation ------- */
+  .thread-panel {
+    display: none;
+    min-width: 0;
+  }
+  .thread-panel.active {
+    display: block;
+  }
+
+  /* carte conversation (même base que ton site) */
+  .chat {
+    width: 100%;
+    background: $card;
+    border-radius: $radius-card;
+    border: 1px solid rgba($divider, 0.18);
+    overflow: hidden;
+  }
+
+  .chat__header {
+    padding: 16px 18px;
+    border-bottom: 1px solid rgba($divider, 0.25);
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .chat__header-left {
+    min-width: 0;
+  }
+
+  .chat__title {
+    margin: 0;
+    color: white;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.1;
+  }
+
+  .chat__hint {
+    margin: 6px 0 0 0;
+    color: rgba(white, 0.65);
+    font-size: 13px;
+  }
+
+  /* petit badge “privé / général” */
+  .chat__badge {
+    flex: 0 0 auto;
+    padding: 7px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    color: rgba(white, 0.9);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .chat__messages {
+    height: min(560px, 60vh);
+    overflow-y: auto;
+    padding: 14px 18px;
+    background: rgba($bg, 0.25);
+  }
+
+  /* messages : style “bulle” */
+  .chat__messages {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  /* ligne “ancienne” (ton affiche.php) : on la garde mais on la rend jolie */
+  #affiche .line,
+  .chat__messages .line {
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+    flex-wrap: wrap;
+
+    color: rgba(white, 0.9);
+    font-size: 14px;
+
+    .time {
+      color: rgba(white, 0.45);
+      font-size: 12px;
+    }
+
+    .pseudo {
+      color: white;
+      font-weight: 700;
+    }
+
+    .sep {
+      color: rgba(white, 0.35);
+    }
+
+    .msg {
       color: rgba(white, 0.9);
-      font-size: 14px;
-      padding: 6px 0;
+    }
+  }
+
+  /* “bulle iMessage-like” pour les deux chats si tu veux (optionnel) :
+     tu peux utiliser dans affiche.php : <div class="bubble bubble--me">... */
+  .bubble {
+    max-width: min(520px, 85%);
+    padding: 10px 12px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: rgba(white, 0.92);
+    font-size: 14px;
+    line-height: 1.35;
+
+    .meta {
       display: flex;
       gap: 8px;
-      align-items: baseline;
-      flex-wrap: wrap;
+      margin-top: 6px;
+      font-size: 12px;
+      color: rgba(white, 0.55);
 
-      .time { color: rgba(white, 0.45); }
-      .pseudo { color: white; font-weight: 600; }
-      .sep { color: rgba(white, 0.35); }
-      .msg { color: rgba(white, 0.9); }
+      .name {
+        color: rgba(white, 0.8);
+        font-weight: 700;
+      }
     }
   }
 
-  .shake { animation: shake 0.35s linear; }
+  .bubble--me {
+    align-self: flex-end;
+    background: rgba(255, 255, 255, 0.10);
+  }
+
+  .bubble--other {
+    align-self: flex-start;
+  }
+
+  .chat__composer {
+    display: flex;
+    gap: 10px;
+    padding: 12px 18px;
+    border-top: 1px solid rgba($divider, 0.25);
+    background: rgba($card, 0.4);
+  }
+
+  .chat__input {
+    height: 44px;
+    padding: 0 12px;
+    border-radius: $radius-pill;
+    border: 1px solid rgba($divider, 0.25);
+    background: $bg;
+    color: white;
+    min-width: 0;
+    flex: 1;
+
+    &::placeholder {
+      color: rgba(white, 0.45);
+    }
+
+    &:focus {
+      outline: none;
+      border-color: rgba(white, 0.25);
+      box-shadow: 0 0 0 3px rgba(white, 0.05);
+    }
+
+    &:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+  }
+
+  .chat__send {
+    height: 44px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: $radius-pill;
+    background: $hover;
+    color: white;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.08s ease, filter 0.15s ease;
+
+    &:hover {
+      filter: brightness(1.05);
+    }
+
+    &:active {
+      transform: scale(0.99);
+    }
+
+    &:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      filter: none;
+    }
+  }
+
+  .chat__feedback {
+    padding: 10px 18px;
+    font-size: 13px;
+
+    &.ok {
+      color: #b8ffcc;
+    }
+    &.err {
+      color: #ffb8b8;
+    }
+    &.info {
+      color: rgba(white, 0.75);
+    }
+  }
+
+  /* wizz */
+  .shake {
+    animation: shake 0.35s linear;
+  }
 
   @keyframes shake {
-    0%, 100% { transform: translateX(0); }
-    20% { transform: translateX(-6px); }
-    40% { transform: translateX(6px); }
-    60% { transform: translateX(-4px); }
-    80% { transform: translateX(4px); }
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    20% {
+      transform: translateX(-6px);
+    }
+    40% {
+      transform: translateX(6px);
+    }
+    60% {
+      transform: translateX(-4px);
+    }
+    80% {
+      transform: translateX(4px);
+    }
+  }
+}
+
+/* ===== tablette / mobile ===== */
+@media (max-width: 900px) {
+  .chat-page {
+    grid-template-columns: 1fr;
+
+    .inbox__top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .threads {
+      grid-template-columns: 1fr;
+    }
   }
 }
 
 @media (max-width: 700px) {
-  .chat-page .chat__composer {
-    flex-direction: column;
+  .chat-page {
+    .chat__composer {
+      flex-direction: column;
+    }
   }
 }

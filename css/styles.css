@@ -68,13 +68,15 @@
   left: 10px;
   top: 130px;
   width: calc(100% - 20px);
+  max-width: 100%;
   height: 54px;
-  padding: 0 12px;
+  padding: 0 8px;
+  box-sizing: border-box;
   background: #2D2A2A;
   border-radius: 12px;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 .side-header .sidebar .side-nav .nav-toto .nav-search .nav-icon {
   width: 26px;
@@ -87,10 +89,12 @@
 }
 .side-header .sidebar .side-nav .nav-toto .nav-search .nav-input {
   width: 100%;
+  max-width: 100%;
   height: 100%;
   border: none;
   outline: none;
   background: transparent;
+  box-sizing: border-box;
   color: #787878;
   font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
   font-size: 20px;
@@ -99,6 +103,10 @@
 .side-header .sidebar .side-nav .nav-toto .nav-search .nav-input::placeholder {
   color: #787878;
   opacity: 1;
+}
+.side-header .sidebar .side-nav .nav-toto .nav-search:hover, .side-header .sidebar .side-nav .nav-toto .nav-search:focus-within {
+  background: rgb(88.5, 88.5, 88.5);
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.05);
 }
 .side-header .sidebar .side-nav .nav-toto {
   /* ITEMS */
@@ -212,20 +220,17 @@ body {
 }
 
 .srcol {
-  /* IMPORTANT : évite que les cartes dépassent */
   box-sizing: border-box;
   max-width: 100%;
   overflow-x: hidden;
 }
 .srcol .content-post {
-  /* carte toujours dans l’écran */
   box-sizing: border-box;
   max-width: 100%;
   width: 100%;
   overflow: hidden;
 }
 .srcol .content-post .post-image {
-  /* image ne dépasse jamais */
   box-sizing: border-box;
   width: 100%;
   max-width: 100%;
@@ -269,27 +274,6 @@ body {
   margin-top: 16px;
   background: #D9D9D9;
 }
-.srcol .content-post .point {
-  display: flex;
-  gap: 12px;
-  margin-top: 14px;
-}
-.srcol .content-post .point .pointinfo1,
-.srcol .content-post .point .pointinfo2,
-.srcol .content-post .point .pointinfo3 {
-  width: 26px;
-  height: 26px;
-  border-radius: 9999px;
-}
-.srcol .content-post .point .pointinfo1 {
-  background: #D66853;
-}
-.srcol .content-post .point .pointinfo2 {
-  background: #7D4E57;
-}
-.srcol .content-post .point .pointinfo3 {
-  background: #364156;
-}
 
 /* tablette */
 @media (max-width: 1024px) {
@@ -317,45 +301,408 @@ body {
   .srcol .content-post .post-image {
     height: 240px;
   }
-  .srcol .content-post .point .pointinfo1,
-  .srcol .content-post .point .pointinfo2,
-  .srcol .content-post .point .pointinfo3 {
-    width: 22px;
-    height: 22px;
-  }
 }
-.chat-page .chat {
-  width: min(1012px, 100%);
+/* ===== TEXTE DU POST ===== */
+.content-post .post-text {
+  margin-top: 12px;
+  color: white;
+  font-size: 15px;
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+/* ===== META (date / heure) ===== */
+.content-post .post-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.content-post .post-time {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 12px;
+}
+
+/* ===== ZONE ACTIONS (like + réactions) ===== */
+.content-post .post-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 14px;
+}
+
+/* ===== BOUTON LIKE ===== */
+.content-post .like-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  color: white;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 10px;
+  transition: background 0.2s ease, transform 0.05s ease;
+}
+.content-post .like-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+.content-post .like-btn:active {
+  transform: scale(0.98);
+}
+.content-post .like-btn .like-icon {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+.content-post .like-btn .like-count {
+  font-size: 14px;
+  line-height: 1;
+}
+
+/* état liked */
+.content-post .like-btn.is-liked {
+  background: rgba(255, 255, 255, 0.06);
+}
+.content-post .like-btn.is-liked .like-count {
+  color: #D66853;
+}
+
+/* ===== BOUTON RÉACTIONS ===== */
+.content-post .reaction-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.2s ease;
+}
+.content-post .reaction-toggle:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+.content-post .reaction-toggle .arrow {
+  transition: transform 0.2s ease;
+  display: inline-block;
+  line-height: 1;
+}
+.content-post .reaction-toggle.open .arrow {
+  transform: rotate(180deg);
+}
+
+/* ===== LISTE DES RÉACTIONS ===== */
+.content-post .reactions {
+  margin-top: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 14px;
+  padding: 10px 12px;
+}
+
+/* ===== UNE RÉACTION ===== */
+.content-post .reaction {
+  font-size: 14px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.9);
+  padding: 8px 4px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.content-post .reaction:last-child {
+  border-bottom: none;
+}
+.content-post .reaction strong {
+  color: white;
+  font-weight: 600;
+}
+
+/* ===== RÉACTIONS TOXIQUES ===== */
+.content-post .reaction.toxic {
+  background: rgba(255, 0, 0, 0.08);
+  border-radius: 10px;
+  padding: 10px;
+  margin: 6px 0;
+}
+
+/* ===========================
+   CHAT (page + inbox iPhone)
+   Garde le style global du site
+   =========================== */
+.chat-page {
+  /* layout iPhone messages : liste à gauche / conversation à droite */
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 18px;
+  align-items: start;
+  /* ------- COLONNE GAUCHE : inbox ------- */
+}
+.chat-page .inbox {
+  width: 100%;
   background: #3A3535;
   border-radius: 22px;
+  border: 1px solid rgba(145, 145, 145, 0.18);
+  overflow: hidden;
+}
+.chat-page .inbox__top {
+  padding: 14px 14px 10px 14px;
+  border-bottom: 1px solid rgba(145, 145, 145, 0.22);
+}
+.chat-page .inbox__top .inbox__title {
+  margin: 0;
+  color: white;
+  font-size: 18px;
+  font-weight: 700;
+}
+.chat-page .inbox__top .inbox__subtitle {
+  margin: 6px 0 0 0;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 13px;
+}
+.chat-page .inbox__search {
+  padding: 10px 14px 14px 14px;
+  border-bottom: 1px solid rgba(145, 145, 145, 0.18);
+}
+.chat-page .inbox__search input {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(145, 145, 145, 0.25);
+  background: #2D2A2A;
+  color: white;
+}
+.chat-page .inbox__search input::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+.chat-page .inbox__search input:focus {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.05);
+}
+.chat-page .threads {
+  padding: 10px;
+  display: grid;
+  gap: 8px;
+}
+.chat-page {
+  /* un thread = une bulle de conversation (style iPhone) */
+}
+.chat-page .thread {
+  width: 100%;
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  border: 0;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+  text-align: left;
+  border-radius: 16px;
+  transition: background 0.15s ease, outline 0.15s ease, transform 0.08s ease;
+}
+.chat-page .thread:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+.chat-page .thread:active {
+  transform: scale(0.99);
+}
+.chat-page .thread.active {
+  background: rgba(255, 255, 255, 0.08);
+  outline: 1px solid rgba(255, 255, 255, 0.1);
+}
+.chat-page .thread__avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.06);
+  flex: 0 0 auto;
+  /* si tu mets une image d’avatar */
+}
+.chat-page .thread__avatar img {
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  display: block;
+  object-fit: cover;
+}
+.chat-page .thread__avatar {
+  /* sinon emoji / lettre */
+}
+.chat-page .thread__avatar .emoji {
+  font-size: 20px;
+}
+.chat-page .thread__text {
+  min-width: 0;
+  flex: 1;
+}
+.chat-page .thread__top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: baseline;
+}
+.chat-page .thread__name {
+  font-weight: 800;
+  font-size: 14px;
+  color: white;
+}
+.chat-page .thread__time {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.55);
+  flex: 0 0 auto;
+}
+.chat-page .thread__preview {
+  margin-top: 4px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.65);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.25;
+}
+.chat-page {
+  /* ------- COLONNE DROITE : panneau conversation ------- */
+}
+.chat-page .thread-panel {
+  display: none;
+  min-width: 0;
+}
+.chat-page .thread-panel.active {
+  display: block;
+}
+.chat-page {
+  /* carte conversation (même base que ton site) */
+}
+.chat-page .chat {
+  width: 100%;
+  background: #3A3535;
+  border-radius: 22px;
+  border: 1px solid rgba(145, 145, 145, 0.18);
   overflow: hidden;
 }
 .chat-page .chat__header {
   padding: 16px 18px;
   border-bottom: 1px solid rgba(145, 145, 145, 0.25);
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+.chat-page .chat__header-left {
+  min-width: 0;
 }
 .chat-page .chat__title {
   margin: 0;
   color: white;
-  font-size: 20px;
-  font-weight: 600;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.1;
 }
 .chat-page .chat__hint {
   margin: 6px 0 0 0;
   color: rgba(255, 255, 255, 0.65);
   font-size: 13px;
 }
+.chat-page {
+  /* petit badge “privé / général” */
+}
+.chat-page .chat__badge {
+  flex: 0 0 auto;
+  padding: 7px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
 .chat-page .chat__messages {
-  height: min(520px, 55vh);
+  height: min(560px, 60vh);
   overflow-y: auto;
   padding: 14px 18px;
   background: rgba(45, 42, 42, 0.25);
+}
+.chat-page {
+  /* messages : style “bulle” */
+}
+.chat-page .chat__messages {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.chat-page {
+  /* ligne “ancienne” (ton affiche.php) : on la garde mais on la rend jolie */
+}
+.chat-page #affiche .line,
+.chat-page .chat__messages .line {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  flex-wrap: wrap;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 14px;
+}
+.chat-page #affiche .line .time,
+.chat-page .chat__messages .line .time {
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 12px;
+}
+.chat-page #affiche .line .pseudo,
+.chat-page .chat__messages .line .pseudo {
+  color: white;
+  font-weight: 700;
+}
+.chat-page #affiche .line .sep,
+.chat-page .chat__messages .line .sep {
+  color: rgba(255, 255, 255, 0.35);
+}
+.chat-page #affiche .line .msg,
+.chat-page .chat__messages .line .msg {
+  color: rgba(255, 255, 255, 0.9);
+}
+.chat-page {
+  /* “bulle iMessage-like” pour les deux chats si tu veux (optionnel) :
+     tu peux utiliser dans affiche.php : <div class="bubble bubble--me">... */
+}
+.chat-page .bubble {
+  max-width: min(520px, 85%);
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 14px;
+  line-height: 1.35;
+}
+.chat-page .bubble .meta {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.55);
+}
+.chat-page .bubble .meta .name {
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 700;
+}
+.chat-page .bubble--me {
+  align-self: flex-end;
+  background: rgba(255, 255, 255, 0.1);
+}
+.chat-page .bubble--other {
+  align-self: flex-start;
 }
 .chat-page .chat__composer {
   display: flex;
   gap: 10px;
   padding: 12px 18px;
   border-top: 1px solid rgba(145, 145, 145, 0.25);
+  background: rgba(58, 53, 53, 0.4);
 }
 .chat-page .chat__input {
   height: 44px;
@@ -370,6 +717,15 @@ body {
 .chat-page .chat__input::placeholder {
   color: rgba(255, 255, 255, 0.45);
 }
+.chat-page .chat__input:focus {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.05);
+}
+.chat-page .chat__input:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
 .chat-page .chat__send {
   height: 44px;
   padding: 0 14px;
@@ -377,8 +733,20 @@ body {
   border-radius: 12px;
   background: #3F3F3F;
   color: white;
-  font-weight: 600;
+  font-weight: 800;
   cursor: pointer;
+  transition: transform 0.08s ease, filter 0.15s ease;
+}
+.chat-page .chat__send:hover {
+  filter: brightness(1.05);
+}
+.chat-page .chat__send:active {
+  transform: scale(0.99);
+}
+.chat-page .chat__send:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  filter: none;
 }
 .chat-page .chat__feedback {
   padding: 10px 18px;
@@ -393,27 +761,8 @@ body {
 .chat-page .chat__feedback.info {
   color: rgba(255, 255, 255, 0.75);
 }
-.chat-page #affiche .line {
-  color: rgba(255, 255, 255, 0.9);
-  font-size: 14px;
-  padding: 6px 0;
-  display: flex;
-  gap: 8px;
-  align-items: baseline;
-  flex-wrap: wrap;
-}
-.chat-page #affiche .line .time {
-  color: rgba(255, 255, 255, 0.45);
-}
-.chat-page #affiche .line .pseudo {
-  color: white;
-  font-weight: 600;
-}
-.chat-page #affiche .line .sep {
-  color: rgba(255, 255, 255, 0.35);
-}
-.chat-page #affiche .line .msg {
-  color: rgba(255, 255, 255, 0.9);
+.chat-page {
+  /* wizz */
 }
 .chat-page .shake {
   animation: shake 0.35s linear;
@@ -436,6 +785,21 @@ body {
   }
 }
 
+/* ===== tablette / mobile ===== */
+@media (max-width: 900px) {
+  .chat-page {
+    grid-template-columns: 1fr;
+  }
+  .chat-page .inbox__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .chat-page .threads {
+    grid-template-columns: 1fr;
+  }
+}
 @media (max-width: 700px) {
   .chat-page .chat__composer {
     flex-direction: column;
@@ -834,6 +1198,321 @@ body {
 .btn--primary {
   background: #3F3F3F;
   color: white;
+}
+
+/* ===== Header simplifiÃ© sans sidebar ===== */
+.simple-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  background: #2D2A2A;
+  z-index: 10;
+  border-bottom: 2px solid #919191;
+}
+.simple-header .simple-header__content {
+  max-width: 1200px;
+  margin: 0 auto;
+  height: 100%;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+}
+.simple-header .simple-header__logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 136px;
+  height: 64px;
+  text-decoration: none;
+}
+.simple-header .simple-header__logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* ===== Page description ===== */
+.description-page {
+  margin-top: 80px; /* espace pour le header fixe */
+  min-height: calc(100vh - 80px);
+  padding: 40px 24px;
+  background: #2D2A2A;
+}
+.description-page .description-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+.description-page {
+  /* Hero section */
+}
+.description-page .description-hero {
+  text-align: center;
+  margin-bottom: 48px;
+  padding: 32px 0;
+}
+.description-page .description-hero .description-title {
+  color: white;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 42px;
+  font-weight: 700;
+  margin: 0 0 16px 0;
+  line-height: 1.2;
+}
+.description-page .description-hero .description-subtitle {
+  color: #787878;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  margin: 0;
+}
+.description-page {
+  /* Contenu */
+}
+.description-page .description-content {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.description-page {
+  /* Cartes de contenu */
+}
+.description-page .description-card {
+  background: #3A3535;
+  border-radius: 22px;
+  padding: 32px;
+  box-sizing: border-box;
+}
+.description-page .description-card .description-heading {
+  color: white;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 28px;
+  font-weight: 600;
+  margin: 0 0 20px 0;
+  line-height: 1.3;
+}
+.description-page .description-card .description-text {
+  color: #D9D9D9;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.7;
+  margin: 0 0 16px 0;
+}
+.description-page .description-card .description-text:last-child {
+  margin-bottom: 0;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1024px) {
+  .description-page {
+    padding: 32px 20px;
+  }
+  .description-page .description-hero {
+    margin-bottom: 40px;
+    padding: 24px 0;
+  }
+  .description-page .description-hero .description-title {
+    font-size: 36px;
+  }
+  .description-page .description-hero .description-subtitle {
+    font-size: 18px;
+  }
+  .description-page .description-content {
+    gap: 28px;
+  }
+  .description-page .description-card {
+    padding: 28px;
+  }
+  .description-page .description-card .description-heading {
+    font-size: 24px;
+  }
+  .description-page .description-card .description-text {
+    font-size: 15px;
+  }
+}
+@media (max-width: 700px) {
+  .simple-header {
+    height: 70px;
+  }
+  .simple-header .simple-header__content {
+    padding: 0 16px;
+  }
+  .simple-header .simple-header__logo {
+    width: 100px;
+    height: 50px;
+  }
+  .description-page {
+    margin-top: 70px;
+    padding: 24px 16px;
+  }
+  .description-page .description-hero {
+    margin-bottom: 32px;
+    padding: 20px 0;
+  }
+  .description-page .description-hero .description-title {
+    font-size: 28px;
+  }
+  .description-page .description-hero .description-subtitle {
+    font-size: 16px;
+  }
+  .description-page .description-content {
+    gap: 24px;
+  }
+  .description-page .description-card {
+    padding: 20px;
+  }
+  .description-page .description-card .description-heading {
+    font-size: 22px;
+    margin-bottom: 16px;
+  }
+  .description-page .description-card .description-text {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+}
+.loading-page {
+  min-height: calc(100vh - 54px);
+  display: grid;
+  place-items: center;
+  padding: 40px 20px;
+  background-color: #2D2A2A;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+.tw-card {
+  width: min(720px, 95vw);
+  background-color: #3A3535;
+  border-radius: 22px;
+  padding: 28px;
+  border: 1px solid #919191;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+}
+
+.tw-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.tw-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  background-color: #D66853;
+  color: #2D2A2A;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.tw-title {
+  margin: 0;
+  font-size: 24px;
+  color: #D9D9D9;
+}
+
+.tw-text {
+  margin: 10px 0 18px;
+  color: #D9D9D9;
+  opacity: 0.95;
+  line-height: 1.55;
+}
+
+.tw-list {
+  margin: 0 0 22px;
+  padding-left: 18px;
+  display: grid;
+  gap: 10px;
+  color: #D9D9D9;
+}
+.tw-list li {
+  color: #787878;
+  line-height: 1.4;
+}
+
+.tw-actions {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.tw-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 16px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 16px;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.15s ease;
+  border: 1px solid transparent;
+}
+
+/* bouton principal */
+.tw-btn--primary {
+  background-color: #7D4E57;
+  color: #D9D9D9;
+}
+.tw-btn--primary:hover {
+  background-color: rgb(143.842364532, 89.757635468, 100.1142857143);
+  transform: translateY(-1px);
+}
+
+/* bouton secondaire */
+.tw-btn--ghost {
+  background-color: transparent;
+  color: #787878;
+  border-color: #919191;
+}
+.tw-btn--ghost:hover {
+  background-color: #3F3F3F;
+  color: #D9D9D9;
+}
+
+.tw-loader {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.tw-loader .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: #919191;
+  animation: tw-bounce 1.2s infinite ease-in-out;
+}
+
+.tw-loader .dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.tw-loader .dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes tw-bounce {
+  0%, 80%, 100% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+  40% {
+    transform: translateY(-6px);
+    opacity: 1;
+  }
+}
+.tw-small {
+  margin-top: 14px;
+  font-size: 13px;
+  text-align: center;
+  color: #787878;
 }
 
 /*# sourceMappingURL=styles.css.map */

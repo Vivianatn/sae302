@@ -5,31 +5,25 @@ body {
 }
 
 .srcol {
-  /* IMPORTANT : évite que les cartes dépassent */
   box-sizing: border-box;
   max-width: 100%;
   overflow-x: hidden;
 
   .content-post {
-    /* carte toujours dans l’écran */
     box-sizing: border-box;
     max-width: 100%;
     width: 100%;
-    overflow: hidden; // si un enfant déborde, il est coupé
-  }
+    overflow: hidden;
 
-  .content-post {
     .post-image {
-      /* image ne dépasse jamais */
       box-sizing: border-box;
       width: 100%;
       max-width: 100%;
-      height: auto; // si tu préfères garder une hauteur fixe, enlève ça
+      height: auto;
       display: block;
     }
   }
 }
-
 
 .srcol {
   margin-left: $sidebar-w;
@@ -40,7 +34,6 @@ body {
     width: min(1012px, 100%);
     background: $card;
     border-radius: $radius-card;
-
     padding: 18px 18px 16px 18px;
     margin-bottom: 26px;
 
@@ -70,24 +63,6 @@ body {
       display: block;
       margin-top: 16px;
       background: $light;
-    }
-
-    .point {
-      display: flex;
-      gap: 12px;
-      margin-top: 14px;
-
-      .pointinfo1,
-      .pointinfo2,
-      .pointinfo3 {
-        width: 26px;
-        height: 26px;
-        border-radius: $radius-round;
-      }
-
-      .pointinfo1 { background: $red; }
-      .pointinfo2 { background: $purple; }
-      .pointinfo3 { background: $blue; }
     }
   }
 }
@@ -122,15 +97,133 @@ body {
     .post-image {
       height: 240px;
     }
-
-    .point {
-      .pointinfo1,
-      .pointinfo2,
-      .pointinfo3 {
-        width: 22px;
-        height: 22px;
-      }
-    }
   }
 }
 
+/* ===== TEXTE DU POST ===== */
+.content-post .post-text {
+  margin-top: 12px;
+  color: white;
+  font-size: 15px;
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+/* ===== META (date / heure) ===== */
+.content-post .post-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.content-post .post-time {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 12px;
+}
+
+/* ===== ZONE ACTIONS (like + réactions) ===== */
+.content-post .post-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 14px;
+}
+
+/* ===== BOUTON LIKE ===== */
+.content-post .like-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  color: white;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 10px;
+  transition: background 0.2s ease, transform 0.05s ease;
+
+  &:hover { background: rgba(255,255,255,0.06); }
+  &:active { transform: scale(0.98); }
+
+  .like-icon {
+    width: 22px;
+    height: 22px;
+    display: block;
+  }
+
+  .like-count {
+    font-size: 14px;
+    line-height: 1;
+  }
+}
+
+/* état liked */
+.content-post .like-btn.is-liked {
+  background: rgba(255,255,255,0.06);
+
+  .like-count {
+    color: $red;
+  }
+}
+
+/* ===== BOUTON RÉACTIONS ===== */
+.content-post .reaction-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 10px;
+
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.03);
+  color: rgba(255,255,255,0.9);
+
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.2s ease;
+
+  &:hover { background: rgba(255,255,255,0.06); }
+
+  .arrow {
+    transition: transform 0.2s ease;
+    display: inline-block;
+    line-height: 1;
+  }
+
+  &.open .arrow {
+    transform: rotate(180deg);
+  }
+}
+
+/* ===== LISTE DES RÉACTIONS ===== */
+.content-post .reactions {
+  margin-top: 12px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 14px;
+  padding: 10px 12px;
+}
+
+/* ===== UNE RÉACTION ===== */
+.content-post .reaction {
+  font-size: 14px;
+  line-height: 1.4;
+  color: rgba(255,255,255,0.9);
+  padding: 8px 4px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+
+  &:last-child { border-bottom: none; }
+
+  strong {
+    color: white;
+    font-weight: 600;
+  }
+}
+
+/* ===== RÉACTIONS TOXIQUES ===== */
+.content-post .reaction.toxic {
+  background: rgba(255, 0, 0, 0.08);
+  border-radius: 10px;
+  padding: 10px;
+  margin: 6px 0;
+}

@@ -1,30 +1,44 @@
 <?php
 declare(strict_types=1);
-require __DIR__ . '/config.php';
 
 header('Content-Type: text/html; charset=utf-8');
 
+if (session_status() === PHP_SESSION_NONE) {
+  session_start();
+}
+
+require __DIR__ . '/config.php';
+
+$myPseudo = trim((string)($_SESSION['pseudo'] ?? ''));
+
 try {
-  $stmt = $pdo->query("SELECT pseudo, message, created_at FROM chat ORDER BY id DESC LIMIT 10");
+  $stmt = $pdo->query("SELECT pseudo, message, created_at, room FROM chat ORDER BY id DESC LIMIT 10");
   $rows = $stmt->fetchAll();
   $rows = array_reverse($rows);
 
   foreach ($rows as $r) {
-    $pseudo = htmlspecialchars((string)$r['pseudo'], ENT_QUOTES, 'UTF-8');
-    $message = htmlspecialchars((string)$r['message'], ENT_QUOTES, 'UTF-8');
+    $pseudoRaw = (string)$r['pseudo'];
+    $messageRaw = (string)$r['message'];
+
+    $pseudo = htmlspecialchars($pseudoRaw, ENT_QUOTES, 'UTF-8');
+    $message = htmlspecialchars($messageRaw, ENT_QUOTES, 'UTF-8');
     $time = date('H:i', strtotime((string)$r['created_at']));
 
-    $isWizz = (mb_strtolower(trim($message)) === 'wizz');
+    $isWizz = (mb_strtolower(trim($messageRaw)) === 'wizz');
+    $isMe = ($myPseudo !== '' && $pseudoRaw === $myPseudo);
+
+    $lineClass = 'line' . ($isWizz ? ' wizz' : '') . ($isMe ? ' me' : '');
+    $wizzAttr = $isWizz ? ' data-wizz="1"' : '';
 
     if ($isWizz) {
-      echo '<div class="line wizz" data-wizz="1">';
+      echo '<div class="' . $lineClass . '"' . $wizzAttr . '>';
       echo '<span class="time">[' . $time . ']</span> ';
       echo '<span class="pseudo">' . $pseudo . '</span> ';
       echo '<span class="sep">&gt;</span> ';
       echo '<span class="msg"><strong>WIZZ !</strong></span>';
       echo "</div>\n";
     } else {
-      echo '<div class="line">';
+      echo '<div class="' . $lineClass . '"' . $wizzAttr . '>';
       echo '<span class="time">[' . $time . ']</span> ';
       echo '<span class="pseudo">' . $pseudo . '</span> ';
       echo '<span class="sep">&gt;</span> ';

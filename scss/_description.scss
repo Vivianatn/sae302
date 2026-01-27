@@ -1,0 +1,197 @@
+/* ===== Header simplifiÃ© sans sidebar ===== */
+.simple-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  background: $bg;
+  z-index: 10;
+  border-bottom: 2px solid $divider;
+
+  .simple-header__content {
+    max-width: 1200px;
+    margin: 0 auto;
+    height: 100%;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+  }
+
+  .simple-header__logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 136px;
+    height: 64px;
+    text-decoration: none;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+  }
+}
+
+/* ===== Page description ===== */
+.description-page {
+  margin-top: 80px; /* espace pour le header fixe */
+  min-height: calc(100vh - 80px);
+  padding: 40px 24px;
+  background: $bg;
+
+  .description-container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  /* Hero section */
+  .description-hero {
+    text-align: center;
+    margin-bottom: 48px;
+    padding: 32px 0;
+
+    .description-title {
+      color: white;
+      font-family: $font;
+      font-size: 42px;
+      font-weight: 700;
+      margin: 0 0 16px 0;
+      line-height: 1.2;
+    }
+
+    .description-subtitle {
+      color: $grey;
+      font-family: $font;
+      font-size: 20px;
+      font-weight: 400;
+      margin: 0;
+    }
+  }
+
+  /* Contenu */
+  .description-content {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  /* Cartes de contenu */
+  .description-card {
+    background: $card;
+    border-radius: $radius-card;
+    padding: 32px;
+    box-sizing: border-box;
+
+    .description-heading {
+      color: white;
+      font-family: $font;
+      font-size: 28px;
+      font-weight: 600;
+      margin: 0 0 20px 0;
+      line-height: 1.3;
+    }
+
+    .description-text {
+      color: $light;
+      font-family: $font;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.7;
+      margin: 0 0 16px 0;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1024px) {
+  .description-page {
+    padding: 32px 20px;
+
+    .description-hero {
+      margin-bottom: 40px;
+      padding: 24px 0;
+
+      .description-title {
+        font-size: 36px;
+      }
+
+      .description-subtitle {
+        font-size: 18px;
+      }
+    }
+
+    .description-content {
+      gap: 28px;
+    }
+
+    .description-card {
+      padding: 28px;
+
+      .description-heading {
+        font-size: 24px;
+      }
+
+      .description-text {
+        font-size: 15px;
+      }
+    }
+  }
+}
+
+@media (max-width: 700px) {
+  .simple-header {
+    height: 70px;
+
+    .simple-header__content {
+      padding: 0 16px;
+    }
+
+    .simple-header__logo {
+      width: 100px;
+      height: 50px;
+    }
+  }
+
+  .description-page {
+    margin-top: 70px;
+    padding: 24px 16px;
+
+    .description-hero {
+      margin-bottom: 32px;
+      padding: 20px 0;
+
+      .description-title {
+        font-size: 28px;
+      }
+
+      .description-subtitle {
+        font-size: 16px;
+      }
+    }
+
+    .description-content {
+      gap: 24px;
+    }
+
+    .description-card {
+      padding: 20px;
+
+      .description-heading {
+        font-size: 22px;
+        margin-bottom: 16px;
+      }
+
+      .description-text {
+        font-size: 14px;
+        line-height: 1.6;
+      }
+    }
+  }
+}

@@ -1,9 +1,0 @@
-Options -Indexes
-RemoveHandler .php .phtml .php3 .php4 .php5 .php7 .php8
-php_flag engine off
-
-AuthType Basic
-AuthName "Accès restreint aux données utilisateurs"
-# Remplacez par le chemin ABSOLU vers votre fichier .htpasswd
-AuthUserFile /home/mmi24a07/htpassword.mmi
-Require valid-user

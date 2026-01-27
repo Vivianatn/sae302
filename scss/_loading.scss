@@ -1,0 +1,140 @@
+.loading-page {
+  min-height: calc(100vh - $nav-h);
+  display: grid;
+  place-items: center;
+  padding: 40px 20px;
+  background-color: $bg;
+  font-family: $font;
+}
+
+.tw-card {
+  width: min(720px, 95vw);
+  background-color: $card;
+  border-radius: $radius-card;
+  padding: 28px;
+  border: 1px solid $divider;
+  box-shadow: 0 20px 40px rgba(0,0,0,.35);
+}
+
+.tw-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.tw-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: $radius-soft;
+  display: grid;
+  place-items: center;
+  background-color: $red;
+  color: $bg;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.tw-title {
+  margin: 0;
+  font-size: 24px;
+  color: $light;
+}
+
+.tw-text {
+  margin: 10px 0 18px;
+  color: $light;
+  opacity: .95;
+  line-height: 1.55;
+}
+
+.tw-list {
+  margin: 0 0 22px;
+  padding-left: 18px;
+  display: grid;
+  gap: 10px;
+  color: $light;
+
+  li {
+    color: $grey;
+    line-height: 1.4;
+  }
+}
+
+.tw-actions {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.tw-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 16px;
+  border-radius: $radius-pill;
+  font-weight: 600;
+  font-size: 16px;
+  text-decoration: none;
+  transition: background .2s ease, transform .15s ease;
+  border: 1px solid transparent;
+}
+
+/* bouton principal */
+.tw-btn--primary {
+  background-color: $purple;
+  color: $light;
+
+  &:hover {
+    background-color: lighten($purple, 6%);
+    transform: translateY(-1px);
+  }
+}
+
+/* bouton secondaire */
+.tw-btn--ghost {
+  background-color: transparent;
+  color: $grey;
+  border-color: $divider;
+
+  &:hover {
+    background-color: $hover;
+    color: $light;
+  }
+}
+
+.tw-loader {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.tw-loader .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: $radius-round;
+  background-color: $divider;
+  animation: tw-bounce 1.2s infinite ease-in-out;
+}
+
+.tw-loader .dot:nth-child(2) { animation-delay: .15s; }
+.tw-loader .dot:nth-child(3) { animation-delay: .3s; }
+
+@keyframes tw-bounce {
+  0%, 80%, 100% {
+    transform: translateY(0);
+    opacity: .35;
+  }
+  40% {
+    transform: translateY(-6px);
+    opacity: 1;
+  }
+}
+
+.tw-small {
+  margin-top: 14px;
+  font-size: 13px;
+  text-align: center;
+  color: $grey;
+}

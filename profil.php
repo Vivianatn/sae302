@@ -182,7 +182,7 @@ function e(string $s): string {
             <?php
               $file = (string)$p['image'];
               $ext  = strtolower(pathinfo($file, PATHINFO_EXTENSION));
-              $src  = 'uploads/' . rawurlencode($file);
+              $src  = 'pub/' . rawurlencode($file);
             ?>
             <?php if (in_array($ext, ['mp4','webm','mov'], true)): ?>
               <video class="post-media" controls>
